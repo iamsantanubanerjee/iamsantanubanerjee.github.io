@@ -1,0 +1,188 @@
+{{ define "main" }}
+<section class="section container-fluid mt-n3 pb-3">
+  <div class="row justify-content-center">
+    <div class="col-lg-12 text-center">
+      <img src="profile.jpg" alt="Profile Picture" style="max-width: 220px; background-color: #282B30; border-radius: 50%; border: 8px solid #1D2D35; box-shadow: 0px 0px 10px 10px rgba(0, 0, 0, 0.2);" class="mb-4">
+      <h1>{{ .Title }}</h1>
+    </div>
+    <div class="col-lg-9 col-xl-8 text-center">
+      <p class="lead">{{ .Params.lead | safeHTML }}<span class="auto-type"></span></p>
+      {{/*  <a class="btn btn-primary btn-lg px-4 mb-2" href="Santanu-Banerjee-Resume.pdf" role="button" download="Santanu-Banerjee-Resume.pdf">Download Resume</a>  */}}
+      {{ .Content }}
+    </div>
+    <!-- Load library from the CDN -->
+    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+
+    <!-- Setup and start animation! -->
+    <script>
+      var typed = new Typed('.auto-type', {
+        strings: ["an AI/ML Engineer", "an Audiophile", "a Philomath", "a Traveller"],
+        typeSpeed: 50,
+        backSpeed: 30,
+        smartBackspace: true,
+        loop: true
+      });
+    </script>
+  </div>
+</section>
+{{ end }}
+
+{{ define "sidebar-prefooter" }}
+  {{ if site.Params.doks.backgroundDots -}}
+  <div class="d-flex justify-content-start">
+    <div class="bg-dots"></div>
+  </div>
+  {{ end -}}
+  {{ if eq $.Site.Language.Label "English" }}
+
+  <section class="section section-md section-features">
+    <div class="container py-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-12">
+          <h2 class="section-label">About Me:</h2>
+        </div>
+      </div>
+      <div class="section-content--reading">
+        <div class="row justify-content-center align-items-center">
+          <div class="col-lg-5 text-center img-fluid mb-4 mb-lg-0">
+            <img src="about-me.svg" alt="About Me Illustration" width="300" height="400"/>
+          </div>
+          <div class="col-lg-11">
+            <p class="about-me-text">I'm an AI/ML Engineer with 5+ years of experience in building, scaling and evaluating production-ready Generative AI, Agentic AI, and Machine Learning systems. Having worked across top global IT consulting firms, I have had the opportunity to partner with Fortune 500 leaders and global technology enterprises to translate complex business problems into resilient AI architectures. Backed by a rigorous mathematical background and a keen interest in frontier tech like Quantum Computing, I focus on bridging experimental AI research with practical, real-world engineering.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-md section-features section-features--alt">
+    <div class="container py-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-12">
+          <h2 class="section-label">Organizations I've worked with:</h2>
+        </div>
+      </div>
+      <div class="org-logos section-content--wide">
+        <div class="org-logo">
+          <img class="light org-logo--accenture" src="accenture-light.svg" alt="Accenture Logo" width="142" height="37"/>
+          <img class="dark org-logo--accenture" src="accenture-dark.svg" alt="Accenture Logo" width="142" height="37"/>
+        </div>
+        <div class="org-logo">
+          <img class="light org-logo--cognizant" src="cognizant-light.png" alt="Cognizant Logo" width="215" height="65"/>
+          <img class="dark org-logo--cognizant" src="cognizant-dark.png" alt="Cognizant Logo" width="215" height="65"/>
+        </div>
+        <div class="org-logo">
+          <img class="org-logo--capgemini" src="capgemini.svg" alt="Capgemini Logo" width="180" height="40"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-md section-features">
+    <div class="container py-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-12">
+          <h2 class="section-label">My Tech Stack:</h2>
+        </div>
+      </div>
+      <div class="scroller section-content--wide">
+        <div class="tech-logo scroller__inner">
+          <img class="light" src="google-cloud.svg" alt="Google Cloud Logo" width="220" height="220" style="margin-top: 5px;"/>
+          <img class="dark" src="google-cloud.svg" alt="Google Cloud Logo" width="220" height="220" style="margin-top: 5px;"/>
+          <img class="light" src="pytorch-light.svg" alt="PyTorch Logo" width="140" height="240" style="margin-top: 8px;"/>
+          <img class="dark" src="pytorch-dark.svg" alt="PyTorch Logo" width="140" height="240" style="margin-top: 8px;"/>
+          <img class="light" src="langchain-light.svg" alt="Langchain Logo" width="200" height="300" style="margin-top: 5px;"/>
+          <img class="dark" src="langchain-dark.svg" alt="Langchain Logo" width="200" height="300" style="margin-top: 5px;"/>
+          <img class="light" src="mongodb-logo.svg" alt="MongoDB Logo" width="170" height="270" style="margin-top: 5px;"/>
+          <img class="dark" src="mongodb-logo.svg" alt="MongoDB Logo" width="170" height="270" style="margin-top: 5px;"/>
+          <img class="light" src="mlflow-light.svg" alt="mlflow Logo" width="120" height="220" style="margin-top: 5px;"/>
+          <img class="dark" src="mlflow-dark.svg" alt="mlflow Logo" width="120" height="220" style="margin-top: 5px;"/>
+          <img class="light" src="streamlit-light.svg" alt="Streamlit Logo" width="170" height="210" style="margin-top: 5px;"/>
+          <img class="dark" src="streamlit-dark.svg" alt="Streamlit Logo" width="170" height="210" style="margin-top: 5px;"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-md section-features section-features--alt">
+    <div class="container py-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-12">
+          <h2 class="section-label">Certifications:</h2>
+        </div>
+      </div>
+      <div class="cert-badges section-content--wide text-center">
+        <div class="cert-badge">
+          <img src="associate-cloud-engineer-certification.png" alt="Google Cloud Certified Associate Cloud Engineer" width="160" height="160"/>
+          <a class="cert-badge__name" href="https://www.credly.com/badges/0de03e93-371d-403f-b285-ab086335f486/public_url" target="_blank" rel="noopener noreferrer">Google Cloud Certified – Associate Cloud Engineer</a>
+          <p class="cert-badge__expiry">Expires: September 30, 2029</p>
+        </div>
+        <div class="cert-badge">
+          <img src="certified-partner-specialist-gemini-agent-development.png" alt="Google Cloud Certified Partner Specialist – Gemini Enterprise Agent Development" width="160" height="160"/>
+          <a class="cert-badge__name" href="https://www.credly.com/badges/9e9c2b85-dffa-440a-8dd7-93a4bdb36558/public_url" target="_blank" rel="noopener noreferrer">Certified Partner Specialist – Gemini Enterprise Agent Development</a>
+          <p class="cert-badge__expiry">Expires: May 24, 2027</p>
+        </div>
+        <div class="cert-badge">
+          <img src="certified-partner-specialist-gemini-deployment.png" alt="Google Cloud Certified Partner Specialist – Gemini Enterprise Deployment" width="160" height="160"/>
+          <a class="cert-badge__name" href="https://www.credly.com/badges/b1005a2f-fa81-4e6c-8283-492159779cc7/public_url" target="_blank" rel="noopener noreferrer">Certified Partner Specialist – Gemini Enterprise Deployment</a>
+          <p class="cert-badge__expiry">Expires: May 24, 2027</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-md section-features section-education">
+    <div class="container py-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-12">
+          <h2 class="section-label">Education:</h2>
+        </div>
+      </div>
+      <div class="education-timeline section-content--reading">
+        <div class="timeline-item">
+          <div class="timeline-year">2021</div>
+          <div class="timeline-marker">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <img class="timeline-logo" src="kalyani-university.png" alt="University of Kalyani Logo" width="36" height="36"/>
+              <h3 class="timeline-title">University of Kalyani</h3>
+            </div>
+            <p class="timeline-subtitle">M.Sc. in Data Science</p>
+            <p class="timeline-desc">Minors - Nanoscience and Nanotechnology</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-year">2019</div>
+          <div class="timeline-marker">
+            <span class="timeline-dot"></span>
+          </div>
+          <div class="timeline-content">
+            <div class="timeline-header">
+              <img class="timeline-logo" src="calcutta-university.png" alt="University of Calcutta Logo" width="36" height="36"/>
+              <h3 class="timeline-title">University of Calcutta</h3>
+            </div>
+            <p class="timeline-subtitle">B.Sc. in Mathematics</p>
+            <p class="timeline-desc">Minors - Physics, Computer Science</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+{{ end }}
+
+{{ define "sidebar-footer" }}
+{{ if site.Params.doks.sectionFooter -}}
+<section class="section section-md container-fluid bg-light">
+  <div class="row justify-content-center text-center">
+    <div class="col-lg-7">
+      <h2 class="mt-2">Start building with Doks today</h2>
+      <a class="btn btn-primary rounded-pill px-4 my-2" href="/docs/{{ if site.Params.doks.docsVersioning }}{{ site.Params.doks.docsVersion }}/{{ end }}prologue/introduction/" role="button">{{ i18n "get-started" }}</a>
+    </div>
+  </div>
+</section>
+{{ end -}}
+{{ end }}
